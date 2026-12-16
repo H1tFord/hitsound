@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Node / Vite
+node_modules/
+dist/
+.wrangler/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.log
