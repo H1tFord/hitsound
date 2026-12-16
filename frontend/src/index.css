@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #0f0f0f;
+  --color-panel: #141414;
+  --color-surface: #181818;
+  --color-surface-2: #1f1f1f;
+  --color-surface-3: #282828;
+  --color-accent: #ff5500;
+  --color-accent-hover: #ff6a1f;
+  --color-accent-soft: #ff8a4d;
+
+  --shadow-glow: 0 10px 30px -10px rgba(255, 85, 0, 0.65);
+  --shadow-panel: 0 24px 70px -35px rgba(0, 0, 0, 0.9);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0f0f0f;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: #0f0f0f;
+    color: #fff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(255, 85, 0, 0.35);
+    color: #fff;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* ------------------------------------------------------------------ scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ range inputs */
+
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.range-slider:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.range-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ff5500 0%,
+    #ff5500 var(--range-progress, 0%),
+    rgba(255, 255, 255, 0.14) var(--range-progress, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.range-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.range-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #ff5500;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.range-slider::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.range-slider:hover::-webkit-slider-thumb,
+.range-slider:focus-visible::-webkit-slider-thumb,
+.range-slider:active::-webkit-slider-thumb {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.range-slider:hover::-moz-range-thumb,
+.range-slider:focus-visible::-moz-range-thumb,
+.range-slider:active::-moz-range-thumb {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.range-slider:focus-visible {
+  outline: none;
+}
+
+.range-slider:focus-visible::-webkit-slider-runnable-track {
+  box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.3);
+}
+
+.range-slider:focus-visible::-moz-range-track {
+  box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.3);
+}
+
+/* ------------------------------------------------------------------ equalizer */
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 14px;
+}
+
+.eq-bars > span {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background-color: #ff5500;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+.eq-bars > span:nth-child(1) {
+  height: 55%;
+  animation-delay: -0.2s;
+}
+
+.eq-bars > span:nth-child(2) {
+  height: 100%;
+  animation-delay: -0.5s;
+}
+
+.eq-bars > span:nth-child(3) {
+  height: 70%;
+  animation-delay: -0.1s;
+}
+
+.eq-bars.is-paused > span {
+  animation-play-state: paused;
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    transform-origin: bottom;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+/* ------------------------------------------------------------------ animations */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(28px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes indeterminate-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out both;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.indeterminate-bar {
+  width: 28%;
+  animation: indeterminate-slide 1.25s ease-in-out infinite;
+}
+
+/* Soft ambient page backdrop (pure CSS, no external images). */
+.page-backdrop {
+  background:
+    radial-gradient(900px 420px at 12% -8%, rgba(255, 85, 0, 0.1), transparent 62%),
+    radial-gradient(700px 380px at 92% 2%, rgba(255, 122, 48, 0.05), transparent 60%),
+    #0f0f0f;
+}
+
+/* Dashed cover placeholder used in the offline demo preview. */
+.demo-cover {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 85, 0, 0.22), transparent 55%),
+    linear-gradient(135deg, #242424, #181818);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
